@@ -1,4 +1,4 @@
-In regional realtime RRFS experiments, we may want to do `36h` forecasts at `00/12z`, `18h` forecasts at `03/06/09/15/18/21z` and `3h` forecasts at other cycles. 
+In regional RRFS experiments, we may want to do `36h` forecasts at `00/12z`, `18h` forecasts at `03/06/09/15/18/21z` and `3h` forecasts at other cycles. 
 
 So at `00/12z`, we may use 6 mpassit/upp groups to speed up the post-processing, with each processing 6 forecast files.  
 At `03/06/09/15/18/21z`, we may still use 6 groups, with each processing 3 forecast files.  
