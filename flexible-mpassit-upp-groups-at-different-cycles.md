@@ -4,5 +4,5 @@ So at `00/12z`, we may use 6 mpassit/upp groups to speed up the post-processing,
 At `03/06/09/15/18/21z`, we may still use 6 groups, with each processing 3 forecast files.  
 However, at `01/02/04/05/07/08/10/11/13/14/16/17/19/20/22/23z`, we only have 3 forecast files to process and don't need 6 groups at all.
 
-The current workflow mechanism does not support flexible groups at different cycles. So we still have to launch 6 (group or meta) tasks at `01/02/04/05/07/08/10/11/13/14/16/17/19/20/22/23z` (16 cycles). In this situations, 5 tasks are waiting for resources to do nothing. This affects the efficient use of our precious computing resources.
+The current workflow mpassit/upp implementation does not support flexible groups at different cycles. So we still have to launch 6 (group or meta) tasks at `01/02/04/05/07/08/10/11/13/14/16/17/19/20/22/23z` (16 cycles). In this situations, 5 tasks wait for and use resources to do nothing. This lowers the efficiency in using our precious computing resources.
 
