@@ -1,0 +1,8 @@
+In regional realtime RRFS experiments, we may want to do `36h` forecasts at `00/12z`, `18h` forecasts at `03/06/09/15/18/21z` and `3h` forecasts at other cycles. 
+
+So at `00/12z`, we may use 6 mpassit/upp groups to speed up the post-processing, with each processing 6 forecast files.  
+At `03/06/09/15/18/21z`, we may still use 6 groups, with each processing 3 forecast files.  
+However, at `01/02/04/05/07/08/10/11/13/14/16/17/19/20/22/23z`, we only have 3 forecast files to process and don't need 6 groups at all.
+
+The current workflow mechanism does not support flexible groups at different cycles. So we still have to launch 6 (group or meta) tasks at `01/02/04/05/07/08/10/11/13/14/16/17/19/20/22/23z` (16 cycles). In this situations, 5 tasks are waiting for resources to do nothing. This affects the efficient use of our precious computing resources.
+
