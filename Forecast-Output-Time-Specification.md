@@ -68,7 +68,7 @@ duration        = duration_part , { duration_part } ;
 
 duration_part   = integer , unit ;
 
-unit            = "h" | "m" | "s" I "D" | "M" | "Y" ;
+unit            = "h" | "m" | "s" | "D" | "M" | "Y" ;
 
 integer         = digit , { digit } ;
 
