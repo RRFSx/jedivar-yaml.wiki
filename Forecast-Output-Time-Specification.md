@@ -47,7 +47,7 @@ expands to:
 0 15m 30m 45m 1h
 ```
 If `-step` is omitted, a default step of 1 hour is used:   
-`7-12` means `7-18-1` and expands to `7 8 9 10 11 12` 
+`7-12` means `7-12-1` and expands to `7 8 9 10 11 12` 
  
 **Note: Integer and unit-based forms may be freely mixed**
 
@@ -68,7 +68,7 @@ duration        = duration_part , { duration_part } ;
 
 duration_part   = integer , unit ;
 
-unit            = "h" | "m" | "s" ;
+unit            = "h" | "m" | "s" I "D" | "M" | "Y" ;
 
 integer         = digit , { digit } ;
 
