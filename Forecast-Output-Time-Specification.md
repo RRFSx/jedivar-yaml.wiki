@@ -4,10 +4,10 @@ The forecast output times are defined by a **space-separated list of sections**:
 ```
 Each section expands into one or more forecast times.  
 The final output is the union of all expanded times.  
-Users need to make sure the times are in ascending order.  
+Users need to make sure the times are in a ascending order.  
 
 ### 1. Time String Format
-A time_string represents a forecast time (offset from the initialization time).  
+A `time_string` represents a forecast time (offset from the initialization time).  
 It may be written in one of the following forms:
 #### 1.1 Integer Forms (Hours)
 An integer with no suffix represents hours:
@@ -16,12 +16,15 @@ An integer with no suffix represents hours:
 12    → 12 hours
 0     → 0 hours
 ```
-### 2. Integer With Unit Descriptors
+#### 1.2. Integer With Unit Descriptors
 A duration may be written using unit suffixes:  
 ```
 h  → hours
 m  → minutes
 s  → seconds
+D  → days
+M  → months
+Y  → years
 ```
 Examples:
 ```
@@ -30,9 +33,8 @@ Examples:
 90s     → 90 seconds
 6h15m   → 6 hours 15 minutes
 ```
-Units may be combined in any order, but must follow `<integer><unit>` pairs.
 
-### 3. Sequence Expansion (Range Expression)
+### 2. Sequence Expansion (Range Expression)
 A section may define a regularly spaced sequence using:  
 `start-stop-step`  
 This generates values beginning at `start`, incremented by `step`, and ending at `stop` (inclusive if exactly reached).  
@@ -49,7 +51,7 @@ If `-step` is omitted, a default step of 1 hour is used:
  
 **Note: Integer and unit-based forms may be freely mixed**
 
-### 4. The EBNF (Extended Backus-Naur Form) style grammar:
+### 3. The EBNF (Extended Backus-Naur Form) style grammar:
 ```
 specification   = section , { SP , section } ;
 
