@@ -25,7 +25,7 @@ By examining relevant rocoto code snippets, we can find that it is not trivial t
 #### 3. Explicitly expand and write out all meta tasks as direct tasks in rrfs.xml
 Upon the close examination of the rocoto workflow database, we can find that all meta tasks defined in the XML files are all expanded into direct tasks. All rocoto commands deal with those expanded tasks directly. When on use `rocotostat`, one will see the expanded meta tasks instead of the template meta tasks (i.e. `upp_g01`, `upp_g02`, ..., instead of `upp_gXX`).
 
-This inspired us to explicitly expand and write out all meta tasks as direct tasks in rrfs.xml. This gives us the needed flexibility to allow different mpassit/upp groups at different cycles.
+This inspired us to explicitly expand and write out all meta tasks as direct tasks in rrfs.xml. This gives us the needed flexibility to allow different mpassit/upp groups at different cycles. Since we already use Python codes to write out rrfs.xml, this is a very straightforward change.
 
 
 
