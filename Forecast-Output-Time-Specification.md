@@ -50,4 +50,28 @@ If `-step` is omitted, a default step of 1 hour is used:
 **Note: Integer and unit-based forms may be freely mixed**
 
 ### 4. The EBNF (Extended Backus-Naur Form) style garmmar:
+```
+specification   = section , { SP , section } ;
 
+section         = range
+                | time_string ;
+
+range           = time_string , "-" , time_string , [ "-" , time_string ] ;
+                  (* start-stop[-step] *)
+
+time_string     = integer
+                | duration ;
+
+duration        = duration_part , { duration_part } ;
+
+duration_part   = integer , unit ;
+
+unit            = "h" | "m" | "s" ;
+
+integer         = digit , { digit } ;
+
+digit           = "0" | "1" | "2" | "3" | "4"
+                | "5" | "6" | "7" | "8" | "9" ;
+
+SP              = " " , { " " } ;
+```
