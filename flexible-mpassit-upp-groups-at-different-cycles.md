@@ -11,24 +11,26 @@ The situation gets even more pronounced when we run 168-240 hours (7-10 days) gl
 In addition, we would like mpassit/upp tasks to run concurrently along with the long forecasts. For example, completing a 7-day global forecast takes roughly 10 hours. Post-processing could begin as soon as the first few forecast outputs become available, rather than waiting for the entire forecast to finish.
 
 All these require us to allow flexible mpassit/upp groups at different cycles.  
-There are a few candidate methods to do this:  
-#### 1. Create different MPASSIT/UPP tasks for different cycles.  
-For example, `upp_short`, `upp_medium`, `upp_medium2`, `upp_long`.  
-This will cause inconsistent task names across different cycles.
 
-#### 2. Update the `rocoto` workflow manager to allow different number of meta tasks at different cycles
-The most relevant with the the metatask expansion in rocoto source codes can be found at:
+We have considered several candidate approaches:
+
+1. Create separate MPASSIT/UPP tasks for different cycles.  
+For example, `upp_short`, `upp_medium`, `upp_medium2`, `upp_long`.  
+However, this would introduce inconsistent task names across cycles, making the workflow harder to maintain, monitor, and document.
+
+2. Modify the `Rocoto` workflow manager to support a variable number of metatasks by cycle
+The logic most closely related to metatask expansion can be found in the Rocoto source code at this link:
 https://github.com/christopherwharrop/rocoto/blob/79304a1c47a18ee68c45a52799935c481d0d6d56/lib/workflowmgr/workflowdoc.rb#L1037-L1062
 
-By examining relevant rocoto code snippets, we can find that it is not trivial to add this capability as it involves the fundamental change to the overall rocoto design. We may not want to spend significant effort on this since we may transition to ecflow or cylc in the future developments.
+After reviewing the relevant code, it appears that adding this capability would be nontrivial. It would require fundamental changes to Rocoto’s overall design rather than a localized enhancement. Given the potential future transition to other workflow managers such as ecFlow or Cylc, investing significant development effort in Rocoto is likely not justified.
 
-#### 3. Explicitly expand and write out all meta tasks as direct tasks in rrfs.xml
-Upon the close examination of the rocoto workflow database, we can find that all meta tasks defined in the XML files are all expanded into direct tasks. All rocoto commands deal with those expanded tasks directly. When on use `rocotostat`, one will see the expanded meta tasks instead of the template meta tasks (i.e. `upp_g01`, `upp_g02`, ..., instead of `upp_gXX`).
+#### 3. Explicitly expand metatasks into concrete tasks in `rrfs.xml`
+Inspection of the Rocoto workflow database shows that all metatasks defined in the XML are ultimately expanded into individual tasks internally. All Rocoto operations act on these expanded tasks. For example, `rocotostat` displays concrete task names (`upp_g01`, `upp_g02`, …) rather than the template form (`upp` or `upp_g#group_index#`).
 
-This inspired us to explicitly expand and write out all meta tasks as direct tasks in rrfs.xml. This gives us the needed flexibility to allow different mpassit/upp groups at different cycles. Since we already use Python codes to write out rrfs.xml, this is a very straightforward change.
+This observation motivates a simpler solution: explicitly generate and write out the expanded tasks directly in `rrfs.xml`.
+Doing so provides the required flexibility to vary the number of MPASSIT/UPP groups by cycle without modifying Rocoto itself. Since we already use Python to generate `rrfs.xml`, implementing this change is straightforward and low risk.
 
-
-
+This PR is to apply this update.
 
 
 
