@@ -49,7 +49,7 @@ If `-step` is omitted, a default step of 1 hour is used:
  
 **Note: Integer and unit-based forms may be freely mixed**
 
-### 4. The EBNF (Extended Backus-Naur Form) style garmmar:
+### 4. The EBNF (Extended Backus-Naur Form) style grammar:
 ```
 specification   = section , { SP , section } ;
 
