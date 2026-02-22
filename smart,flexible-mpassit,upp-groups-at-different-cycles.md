@@ -12,7 +12,6 @@ The current mpassit/upp implementation in rrfs-workflow does not support flexibl
 
 The situation gets even more pronounced when we run 168-240 hours (7-10 days) global forecasts (for the Water in the West Atmospheric River Project) at 00/12z while only 6~9 hours forecasts at other cycles.
 
-
 Further, we would like mpassit/upp tasks to run concurrently along with the long forecasts. For example, completing a 7-day global forecast takes roughly 10 hours. Post-processing could begin as soon as the first few forecast outputs become available, rather than waiting 10 hours for the entire forecast to finish.
 
 All these require us to allow smart/flexible mpassit/upp groups at different cycles based on the need of those cycles.    
@@ -36,12 +35,12 @@ Doing so provides the required flexibility to vary the number of MPASSIT/UPP gro
 
 ## Implementation
 
-`POST_GROUP_SIZE` is used to specify the number of forecast files to be processed per mpassit/upp group.  
-The final group allows 1.5× this size to absorb leftovers, the first group contains the extra f00h file.
+`POST_GROUP_TOT_NUM` specifies the number of mpassit/upp groups.  
+The final group absorbs leftovers, the first group contains the extra f000h file.
 
 `setup_rocoto.py` automatically generates mpassit/upp groups (eg. `upp_g00, upp_g01, upp_g02, ...`) and provide the associated cycledefs (eg. `prod, post01, ...`) (NOTE: the number of required cycledefs is smaller than the number of mpassit/upp groups).
 
-A related PR has been created to the Rocoto repository: https://github.com/christopherwharrop/rocoto/pull/122, which adds the exclude_hours and valid_hours attributes to cycledef and hence we can has a more readable/maintainable cycledefs as follows:
+To support smart groups, a relevant PR has been created to the Rocoto repository: https://github.com/christopherwharrop/rocoto/pull/122, which adds the `exclude_hours` and `valid_hours` attributes to `cycledef` and hence we can has a more readable/maintainable cycledefs as follows:
 ```
   <cycledef group="ic">  202405060000 202405070000 12:00:00</cycledef>
   <cycledef group="lbc"> 202405060000 202405070000 12:00:00</cycledef>
@@ -50,19 +49,19 @@ A related PR has been created to the Rocoto repository: https://github.com/chris
   <cycledef group="post02" valid_hours="0 12">202405060000 202405070000 01:00:00</cycledef>
   <cycledef group="post03" valid_hours="0">202405060000 202405070000 01:00:00</cycledef>
 ```
-This Rocoto PR can also significantly simplifies the definition of spinup cycles. We will work on that part in a future PR.
-While waiting for the HPC admins to install this Rocoto PR officially, a working `rocoto/1.3.7g` version has been deployed on all supported platforms and integrated into rrfs-workflow.
+This Rocoto update can also significantly simplifies the definition of spinup cycles. We will work on that part in a future PR.
+While waiting for the HPC admins to install this new Rocoto officially, a working `rocoto/1.3.7g` version has been deployed on all supported platforms and integrated into rrfs-workflow.
 
 
 ## More
 This PR also allows the customization of mpassit/upp groups through the `POST_GROUP_SPEC` variable.  
-`POST_GROUP_SPEC` has the highest priority. If it is defined, the `POST_GROUP_SIZE` setting is ignored.  
+`POST_GROUP_SPEC` has the highest priority. If it is defined, the `POST_GROUP_TOT_NUM` setting is ignored.  
 Example `POST_GROUP_SPEC` settings:
 ```
 POST_GROUP_SPEC="0-10 11-20 21-30 31-36"
 POST_GROUP_SPEC="0-1 2-12 13-24 25-36"
 POST_GROUP_SPEC="0-18-3  19-36-3  37-54-3  55-72-3  73-90-3  91-108-3  109-126-3  127-144-3  145-168-3"
 ```
-`POST_GROUP_SPEC` takes a spaces-separated string and each segment follows the format `start`, `start-stop` or `start-stop-step`.
+`POST_GROUP_SPEC` takes a spaces-separated string and each segment follows one of the following formats: `start`, `start-stop` or `start-stop-step`.
 
 
