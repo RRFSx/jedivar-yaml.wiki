@@ -1,5 +1,5 @@
 ## Short description
-This PR allows to run different number of mpassit/upp groups at different cycles to accommodate different forecast lengths.
+This PR allows to smartly run different number of mpassit/upp groups at different cycles to accommodate different forecast lengths.
 
 ## Details
 In regional RRFS experiments, we may want to run `36h` forecasts at `00/12z`, `18h` forecasts at `03/06/09/15/18/21z` and `3h` forecasts at other cycles. 
@@ -15,7 +15,7 @@ The situation gets even more pronounced when we run 168-240 hours (7-10 days) gl
 
 Further, we would like mpassit/upp tasks to run concurrently along with the long forecasts. For example, completing a 7-day global forecast takes roughly 10 hours. Post-processing could begin as soon as the first few forecast outputs become available, rather than waiting 10 hours for the entire forecast to finish.
 
-All these require us to allow flexible mpassit/upp groups at different cycles based on the need of those cycles.    
+All these require us to allow smart/flexible mpassit/upp groups at different cycles based on the need of those cycles.    
 
 We have considered several candidate approaches:
 
