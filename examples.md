@@ -1,23 +1,23 @@
 ```
 for i in {0..23};    do arr[$i]="3"; done # 3hr fcst
-for i in {0..23..3}; do arr[$i]="18"; done # 12hr fcst every 12hrs
-for i in {0..23..12}; do arr[$i]="24"; done # 12hr fcst every 12hrs
-for i in 0; do arr[$i]="36"; done # 12hr fcst every 12hrs
+for i in {0..23..3}; do arr[$i]="18"; done # 18hr fcst every 3hrs
+for i in {0..23..12}; do arr[$i]="24"; done # 24hr fcst every 12hrs
+for i in 0; do arr[$i]="36"; done # 36hr fcst at 0z
 export POST_GROUP_SIZE=6
 ```
 ```
-for i in {0..23};    do arr[$i]="9"; done # 3hr fcst
-for i in {0..23..3}; do arr[$i]="72"; done # 12hr fcst every 12hrs
-for i in {0..23..12}; do arr[$i]="120"; done # 12hr fcst every 12hrs
-for i in 0; do arr[$i]="168"; done # 12hr fcst every 12hrs
+for i in {0..23};    do arr[$i]="9"; done # 9 hr fcst
+for i in {0..23..3}; do arr[$i]="72"; done # 72hr fcst every 3hrs
+for i in {0..23..12}; do arr[$i]="120"; done # 120hr fcst every 12hrs
+for i in 0; do arr[$i]="168"; done # 168hr fcst at 0z
 export HISTORY_INTERVAL=3
 export POST_GROUP_SIZE=10
 ```
 ```
-for i in {0..23};    do arr[$i]="1"; done # 3hr fcst
-for i in {0..23..3}; do arr[$i]="3"; done # 12hr fcst every 12hrs
-for i in {0..23..12}; do arr[$i]="9"; done # 12hr fcst every 12hrs
-for i in 0; do arr[$i]="12"; done # 12hr fcst every 12hrs
+for i in {0..23};    do arr[$i]="1"; done # 1hr fcst
+for i in {0..23..3}; do arr[$i]="3"; done # 3hr fcst every 3hrs
+for i in {0..23..12}; do arr[$i]="9"; done # 9hr fcst every 12hrs
+for i in 0; do arr[$i]="12"; done # 12hr fcst at 0z
 export POST_GROUP_SIZE=2
 ```
 
