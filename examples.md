@@ -1,4 +1,29 @@
 ```
+for i in {0..23};    do arr[$i]="3"; done # 3hr fcst
+for i in {0..23..3}; do arr[$i]="18"; done # 12hr fcst every 12hrs
+for i in {0..23..12}; do arr[$i]="24"; done # 12hr fcst every 12hrs
+for i in 0; do arr[$i]="36"; done # 12hr fcst every 12hrs
+export POST_GROUP_SIZE=6
+```
+```
+for i in {0..23};    do arr[$i]="9"; done # 3hr fcst
+for i in {0..23..3}; do arr[$i]="72"; done # 12hr fcst every 12hrs
+for i in {0..23..12}; do arr[$i]="120"; done # 12hr fcst every 12hrs
+for i in 0; do arr[$i]="168"; done # 12hr fcst every 12hrs
+export HISTORY_INTERVAL=3
+export POST_GROUP_SIZE=10
+```
+```
+for i in {0..23};    do arr[$i]="1"; done # 3hr fcst
+for i in {0..23..3}; do arr[$i]="3"; done # 12hr fcst every 12hrs
+for i in {0..23..12}; do arr[$i]="9"; done # 12hr fcst every 12hrs
+for i in 0; do arr[$i]="12"; done # 12hr fcst every 12hrs
+export POST_GROUP_SIZE=2
+```
+
+
+
+```
        CYCLE                    TASK                       JOBID               STATE         EXIT STATUS     TRIES      DURATION
 ================================================================================================================================
 202405060000               ioda_bufr                   216230795           SUCCEEDED                   0         1         139.0
