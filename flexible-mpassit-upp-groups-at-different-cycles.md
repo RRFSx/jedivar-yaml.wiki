@@ -55,14 +55,14 @@ While waiting for the HPC admins to install this Rocoto PR officially, a working
 
 
 ## More
-This PR also allows customizing mpassit/upp groups through the `POST_GROUP_SPEC` variable.  
-This variable has the highest priority. Once it is defined, it will ignore the `POST_GROUP_SIZE` setting.  
-Example `POST_GROUP_SPEC`:
+This PR also allows the customization of mpassit/upp groups through the `POST_GROUP_SPEC` variable.  
+`POST_GROUP_SPEC` has the highest priority. If it is defined, the `POST_GROUP_SIZE` setting is ignored.  
+Example `POST_GROUP_SPEC` settings:
 ```
 POST_GROUP_SPEC="0-10 11-20 21-30 31-36"
 POST_GROUP_SPEC="0-1 2-12 13-24 25-36"
 POST_GROUP_SPEC="0-18-3  19-36-3  37-54-3  55-72-3  73-90-3  91-108-3  109-126-3  127-144-3  145-168-3"
 ```
-`POST_GROUP_SPEC` takes a spaces-separated string and each substring follows the format `start`, `start-stop` or `start-stop-step`.
+`POST_GROUP_SPEC` takes a spaces-separated string and each segment follows the format `start`, `start-stop` or `start-stop-step`.
 
 
