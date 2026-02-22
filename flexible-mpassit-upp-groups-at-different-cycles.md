@@ -23,26 +23,25 @@ We have considered several candidate approaches:
 For example, `upp_short`, `upp_medium`, `upp_medium2`, `upp_long`.  
 However, this would introduce inconsistent task names across cycles, making the workflow harder to maintain, monitor, and document.
 
-2. Modify the `Rocoto` workflow manager to support a variable number of metatasks by cycle
+2. Modify the `Rocoto` workflow manager to support a variable number of metatasks by cycle.  
 The logic most closely related to metatask expansion can be found in the Rocoto source code at this link:
 https://github.com/christopherwharrop/rocoto/blob/79304a1c47a18ee68c45a52799935c481d0d6d56/lib/workflowmgr/workflowdoc.rb#L1037-L1062  
-After reviewing the relevant code, it appears that adding this capability would be nontrivial. It would require fundamental changes to Rocoto’s overall design rather than a localized enhancement. Given the potential future transition to other workflow managers such as ecFlow or Cylc, investing significant development effort on this front is likely not justified.
+After reviewing the relevant code, it appears that adding this capability would be nontrivial. It would require fundamental changes to Rocoto’s overall design rather than a localized enhancement. Investing significant development effort on this front is likely not justified.
 
-#### 3. Explicitly expand metatasks into concrete tasks in `rrfs.xml`
+#### 3. Explicitly expand metatasks into concrete tasks in `rrfs.xml` in the workflow generation stage
 Inspection of the Rocoto workflow database shows that all metatasks defined in the XML are ultimately expanded into individual tasks internally. All Rocoto operations act on these expanded tasks. For example, `rocotostat` displays concrete task names (`upp_g01`, `upp_g02`, …) rather than the template form (`upp` or `upp_g#group_index#`).
 
 This observation motivates a simpler solution: explicitly generate and write out the expanded tasks directly in `rrfs.xml`.
-Doing so provides the required flexibility to vary the number of MPASSIT/UPP groups by cycle. Since we already use Python to generate `rrfs.xml`, implementing this change is straightforward and low risk.
+Doing so provides the required flexibility to vary the number of MPASSIT/UPP groups by cycle. Since we already use Python to generate `rrfs.xml`, implementing this change is preferred.
 
 ## Implementation
 
 `POST_GROUP_SIZE` is used to specify the number of forecast files to be processed per mpassit/upp group.  
 The final group allows 1.5× this size to absorb leftovers, the first group contains the extra f00h file.
 
-`setup_rocoto.py` will generate mpassit/upp groups (eg. `upp_g00, upp_g01, upp_g02, ...`) automatically and provide the associated cycledefs (eg. `prod, post01, ...`) (NOTE: the needed number of cycledefs is smaller than the number of mpassit/upp groups).
+`setup_rocoto.py` automatically generates mpassit/upp groups (eg. `upp_g00, upp_g01, upp_g02, ...`) and provide the associated cycledefs (eg. `prod, post01, ...`) (NOTE: the number of required cycledefs is smaller than the number of mpassit/upp groups).
 
-A related PR has been created to the Rocoto repository: https://github.com/christopherwharrop/rocoto/pull/122  
-This PR adds the exclude_hours and valid_hours attributes to cycledef and hence we can has a more readable/maintainable cycledefs as follows:
+A related PR has been created to the Rocoto repository: https://github.com/christopherwharrop/rocoto/pull/122, which adds the exclude_hours and valid_hours attributes to cycledef and hence we can has a more readable/maintainable cycledefs as follows:
 ```
   <cycledef group="ic">  202405060000 202405070000 12:00:00</cycledef>
   <cycledef group="lbc"> 202405060000 202405070000 12:00:00</cycledef>
@@ -51,8 +50,8 @@ This PR adds the exclude_hours and valid_hours attributes to cycledef and hence 
   <cycledef group="post02" valid_hours="0 12">202405060000 202405070000 01:00:00</cycledef>
   <cycledef group="post03" valid_hours="0">202405060000 202405070000 01:00:00</cycledef>
 ```
-This Rocoto PR also greatly facilitate defining spinup cycles. We will work on that part in a future PR.
-While waiting for the HPC admins to install this Rocoto PR officially, a working rocoto/1.3.7g version has been installed on all supported platforms and integrated in rrfs-workflow.
+This Rocoto PR can also significantly simplifies the definition of spinup cycles. We will work on that part in a future PR.
+While waiting for the HPC admins to install this Rocoto PR officially, a working `rocoto/1.3.7g` version has been deployed on all supported platforms and integrated into rrfs-workflow.
 
 
 
